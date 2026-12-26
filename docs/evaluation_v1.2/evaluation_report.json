@@ -1,0 +1,185 @@
+{
+  "note": "Synthetic data only. Numbers describe recovery of the simulator's injected effects and decoys, not real users.",
+  "protocol": "brief v1.2, Section 11.1 (pre-registered)",
+  "cohorts": {
+    "n_sessions": 300,
+    "calibration_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "holdout_seed": 202
+  },
+  "selection": {
+    "parameter": "detection.rubber_stamp_z",
+    "grid": [
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.5
+    ],
+    "chosen": 1.0,
+    "feasible": true,
+    "per_seed_choice": {
+      "101": 1.0,
+      "102": 1.25,
+      "103": 1.0,
+      "104": 1.0,
+      "105": 1.0
+    }
+  },
+  "alert_burden_per_100_no_affected": 7.878787878787879,
+  "alert_burden_ci": [
+    4.242424242424243,
+    12.121212121212121
+  ],
+  "calibration_mean_at_chosen": {
+    "tpr": 0.4450877192982456,
+    "fpr_calibrated": 0.0,
+    "misattribution": 0.018006104925008575,
+    "fpr_all_non_target": 0.012616953486197513
+  },
+  "criteria": {
+    "fpr_any_calibrated": {
+      "value": 0.0,
+      "threshold": 0.1,
+      "pass": true
+    },
+    "decoy_learner_on_OVERLOAD_FATIGUE": {
+      "value": 0.13636363636363635,
+      "threshold": 0.15,
+      "pass": true
+    },
+    "decoy_fast_expert_on_AUTOMATION_BIAS_RISK": {
+      "value": 0.045454545454545456,
+      "threshold": 0.15,
+      "pass": true
+    },
+    "decoy_style_editor_on_UNDER_RELIANCE_FRICTION": {
+      "value": 0.35,
+      "threshold": 0.15,
+      "pass": false
+    },
+    "decoy_explorer_on_PROMPT_THRASHING_LOOP": {
+      "value": 0.0,
+      "threshold": 0.15,
+      "pass": true
+    },
+    "detection_OVERLOAD_FATIGUE": {
+      "value": 0.4418604651162791,
+      "threshold": 0.4,
+      "pass": true,
+      "screening_grade": false,
+      "band": {
+        "40%": true,
+        "50%": false,
+        "60%": false,
+        "70%": false
+      }
+    },
+    "detection_AUTOMATION_BIAS_RISK": {
+      "value": 0.6304347826086957,
+      "threshold": 0.4,
+      "pass": true,
+      "screening_grade": false,
+      "band": {
+        "40%": true,
+        "50%": true,
+        "60%": true,
+        "70%": false
+      }
+    },
+    "detection_UNDER_RELIANCE_FRICTION": {
+      "value": 0.9782608695652174,
+      "threshold": 0.4,
+      "pass": true,
+      "screening_grade": true,
+      "band": {
+        "40%": true,
+        "50%": true,
+        "60%": true,
+        "70%": true
+      }
+    },
+    "detection_PROMPT_THRASHING_LOOP": {
+      "value": 0.5581395348837209,
+      "threshold": 0.4,
+      "pass": true,
+      "screening_grade": false,
+      "band": {
+        "40%": true,
+        "50%": true,
+        "60%": false,
+        "70%": false
+      }
+    },
+    "contour_zero_effect_fpr_max_cell": {
+      "value": 0.0,
+      "threshold": 0.05,
+      "pass": true
+    },
+    "ppv10_OVERLOAD_FATIGUE": {
+      "value": 0.6777238029146424,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "ppv10_AUTOMATION_BIAS_RISK": {
+      "value": 0.8989504515499147,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "ppv10_UNDER_RELIANCE_FRICTION": {
+      "value": 0.797738693467337,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "ppv10_PROMPT_THRASHING_LOOP": {
+      "value": 1.0,
+      "threshold": 0.5,
+      "pass": true
+    },
+    "alert_burden_no_affected": {
+      "value": 7.878787878787879,
+      "threshold": 10.0,
+      "pass": true
+    },
+    "beats_floor_OVERLOAD_FATIGUE": {
+      "value": -0.20504931680390914,
+      "ci": [
+        -0.35733090833897285,
+        -0.06573091407052378
+      ],
+      "pass": false
+    },
+    "beats_floor_AUTOMATION_BIAS_RISK": {
+      "value": -0.04827114002054078,
+      "ci": [
+        -0.18726749355816474,
+        0.08032624914943681
+      ],
+      "pass": false
+    },
+    "beats_floor_UNDER_RELIANCE_FRICTION": {
+      "value": 0.013693940431359186,
+      "ci": [
+        -0.041077769714785446,
+        0.05343668520089224
+      ],
+      "pass": false
+    },
+    "beats_floor_PROMPT_THRASHING_LOOP": {
+      "value": -0.1317527825536151,
+      "ci": [
+        -0.2601289577178116,
+        -0.03763093122372845
+      ],
+      "pass": false
+    }
+  },
+  "criteria_passed": 14,
+  "criteria_total": 19
+}

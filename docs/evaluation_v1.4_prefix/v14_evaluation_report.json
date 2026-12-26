@@ -1,0 +1,254 @@
+{
+  "note": "Synthetic data only. v1.4 protocol, pre-registered before this code existed.",
+  "preregistration_commit": "9b92a1c3a8792876c80b732b9ee996eb1e5b9543",
+  "interpretations": [
+    "Selection of rubber_stamp_z: detection is measured on delivered alerts (as written); the false-alarm and misattribution constraints are measured on detector-level alerts, which is the stricter reading because delivered alerts are a subset.",
+    "Criteria 1, 2, 5, 6 and 7 are computed on detector-level alerts (as in v1.2, the stricter reading for false alarms); criterion 3 on delivered alerts (as written). Delivered values of the others are also reported.",
+    "Criteria 8 and 9 use the raw (unadjusted) p-values of the vigilance and entropy-rise tests on calibrated sessions of the pooled held-out set, at p < 0.05.",
+    "Per-session permutation seeds are numpy SeedSequence([CRC-32(session_id), stream]), stream 1 for the slope test and 2 for the entropy test."
+  ],
+  "deviations": [
+    "During development, one smoke-test run of the quick mode simulated the first 60 sessions of held-out seed 401 (the quick mode then used seed 401 with 60 sessions; spawned seeds make these the same sessions as the first 60 of the 300-session cohort). Only the aggregate pass counts of that tiny run were printed (13 of 21 passed, 5 robust); no per-archetype result was looked at and no rule or parameter was changed afterwards. The quick mode now uses seeds 901-905."
+  ],
+  "calibration": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "slope_method": "block_permutation",
+    "slope_target_met": true,
+    "rubber_stamp_z": 1.25,
+    "rubber_stamp_feasible": true
+  },
+  "holdout": {
+    "seeds": [
+      401,
+      402,
+      403
+    ],
+    "n_sessions": 900
+  },
+  "alert_burden_delivered": 5.61122244488978,
+  "criteria": {
+    "1_fpr_any_calibrated": {
+      "value": 0.0044444444444444444,
+      "ci": [
+        0.0007849848692755759,
+        0.02474124149657741
+      ],
+      "threshold": 0.1,
+      "pass": true,
+      "robust_pass": true
+    },
+    "2_decoy_learner_on_OVERLOAD_FATIGUE": {
+      "value": 0.04411764705882353,
+      "ci": [
+        0.01511661959039999,
+        0.12187195267059896
+      ],
+      "threshold": 0.15,
+      "pass": true,
+      "robust_pass": true
+    },
+    "2_decoy_fast_expert_on_AUTOMATION_BIAS_RISK": {
+      "value": 0.014925373134328358,
+      "ci": [
+        0.002639571704898931,
+        0.07981862401187925
+      ],
+      "threshold": 0.15,
+      "pass": true,
+      "robust_pass": true
+    },
+    "2_decoy_style_editor_on_UNDER_RELIANCE_FRICTION": {
+      "value": 0.3076923076923077,
+      "ci": [
+        0.20887031300530529,
+        0.4279764301308659
+      ],
+      "threshold": 0.15,
+      "pass": false,
+      "robust_pass": false
+    },
+    "2_decoy_explorer_on_PROMPT_THRASHING_LOOP": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.04934978013649534
+      ],
+      "threshold": 0.15,
+      "pass": true,
+      "robust_pass": true
+    },
+    "3_delivered_detection_OVERLOAD_FATIGUE": {
+      "value": 0.3458646616541353,
+      "ci": [
+        0.2703801265153198,
+        0.43000307361143625
+      ],
+      "threshold": 0.4,
+      "detector_level": 0.42857142857142855,
+      "screening_grade": false,
+      "pass": false,
+      "robust_pass": false
+    },
+    "3_delivered_detection_AUTOMATION_BIAS_RISK": {
+      "value": 0.1888111888111888,
+      "ci": [
+        0.1331314673268977,
+        0.2607726747454989
+      ],
+      "threshold": 0.4,
+      "detector_level": 0.1888111888111888,
+      "screening_grade": false,
+      "pass": false,
+      "robust_pass": false
+    },
+    "3_delivered_detection_UNDER_RELIANCE_FRICTION": {
+      "value": 0.984,
+      "ci": [
+        0.9435374985882351,
+        0.9956011998603714
+      ],
+      "threshold": 0.4,
+      "detector_level": 0.984,
+      "screening_grade": true,
+      "pass": true,
+      "robust_pass": true
+    },
+    "3_delivered_detection_PROMPT_THRASHING_LOOP": {
+      "value": 0.5037593984962406,
+      "ci": [
+        0.41988216521586763,
+        0.5874255616103091
+      ],
+      "threshold": 0.4,
+      "detector_level": 0.5037593984962406,
+      "screening_grade": false,
+      "pass": true,
+      "robust_pass": true
+    },
+    "4_contour_zero_effect_worst_cell": {
+      "value": 0.0,
+      "ci": [
+        0.0,
+        0.08762160245846368
+      ],
+      "threshold": 0.05,
+      "pass": true,
+      "robust_pass": false
+    },
+    "5_ppv10_OVERLOAD_FATIGUE": {
+      "value": 0.8391684901531726,
+      "ci": [
+        0.739882069733558,
+        0.9447241283920985
+      ],
+      "threshold": 0.5,
+      "pass": true,
+      "robust_pass": true
+    },
+    "5_ppv10_AUTOMATION_BIAS_RISK": {
+      "value": 0.888150175987486,
+      "ci": [
+        0.7332925081877439,
+        1.0
+      ],
+      "threshold": 0.5,
+      "pass": true,
+      "robust_pass": true
+    },
+    "5_ppv10_UNDER_RELIANCE_FRICTION": {
+      "value": 0.8090388287714835,
+      "ci": [
+        0.7439290734129073,
+        0.8771099663510039
+      ],
+      "threshold": 0.5,
+      "pass": true,
+      "robust_pass": true
+    },
+    "5_ppv10_PROMPT_THRASHING_LOOP": {
+      "value": 0.8956844563739679,
+      "ci": [
+        0.8129675596757453,
+        0.976442705542842
+      ],
+      "threshold": 0.5,
+      "pass": true,
+      "robust_pass": true
+    },
+    "6_alert_burden_no_affected": {
+      "value": 5.61122244488978,
+      "ci": [
+        3.6072144288577155,
+        7.615230460921844
+      ],
+      "threshold": 10.0,
+      "pass": true,
+      "robust_pass": true
+    },
+    "7_beats_floor_OVERLOAD_FATIGUE": {
+      "value": -0.11486996500377405,
+      "ci": [
+        -0.18460161453511031,
+        -0.05211377435798631
+      ],
+      "pass": false,
+      "robust_pass": false
+    },
+    "7_beats_floor_AUTOMATION_BIAS_RISK": {
+      "value": -0.1983630636206594,
+      "ci": [
+        -0.2764262702880309,
+        -0.12664560575513198
+      ],
+      "pass": false,
+      "robust_pass": false
+    },
+    "7_beats_floor_UNDER_RELIANCE_FRICTION": {
+      "value": 0.0162580645161291,
+      "ci": [
+        -0.01125920630800125,
+        0.03868723942368676
+      ],
+      "pass": false,
+      "robust_pass": false
+    },
+    "7_beats_floor_PROMPT_THRASHING_LOOP": {
+      "value": -0.12330042838517413,
+      "ci": [
+        -0.19042131917835547,
+        -0.0665415835551246
+      ],
+      "pass": false,
+      "robust_pass": false
+    },
+    "8_vigilance_test_fpr_calibrated": {
+      "value": 0.08,
+      "ci": [
+        0.051200698396742704,
+        0.12290000466669324
+      ],
+      "threshold": 0.06,
+      "pass": false,
+      "robust_pass": false
+    },
+    "9_entropy_test_fpr_calibrated": {
+      "value": 0.04,
+      "ci": [
+        0.021184481885013012,
+        0.07425914527970255
+      ],
+      "threshold": 0.06,
+      "pass": true,
+      "robust_pass": false
+    }
+  },
+  "passed": 13,
+  "robust_passed": 11,
+  "total": 21
+}

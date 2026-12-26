@@ -1,0 +1,533 @@
+{
+  "_meta": {
+    "schema_version": "1.0",
+    "description": "Parameter registry. Every entry records value, unit, source (a citation with DOI, or 'assumption'), date and note. Sections 'latency', 'metrics' and 'detection' are what the analysis uses; 'simulator' is the ground truth used to generate synthetic data and is never read by metrics or detection.",
+    "updated": "2026-12-25"
+  },
+  "latency": {
+    "reading_rate_wps": {
+      "value": 3.97,
+      "unit": "words/s",
+      "source": "Brysbaert (2019), Journal of Memory and Language 109, 104047, doi:10.1016/j.jml.2019.104047",
+      "date": "2026-12-25",
+      "note": "238 wpm / 60. Adult silent reading of English non-fiction. Typical range 175-300 wpm. Verifying is not the same as reading; see verify_factor."
+    },
+    "tokens_per_word": {
+      "value": 1.33,
+      "unit": "tokens/word",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Common rule of thumb for English with BPE tokenizers (about 0.75 words per token). Tokenizer-dependent."
+    },
+    "t_motor_sec": {
+      "value": 1.5,
+      "unit": "s",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Fixed overhead per turn to orient, move the pointer and click accept or reject."
+    },
+    "verify_factor": {
+      "value": 1.0,
+      "unit": "ratio",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Multiplier from reading time to verification time. To be calibrated empirically."
+    },
+    "w_interaction": {
+      "value": {
+        "approval": 1.0,
+        "exploration": 1.3,
+        "proposal": 1.8,
+        "correction": 2.2
+      },
+      "unit": "ratio",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Relative verification demand by turn type. Starting values, not standards."
+    },
+    "w_structure": {
+      "value": {
+        "none": 1.0,
+        "code": 1.4,
+        "table": 1.3,
+        "citations": 1.2
+      },
+      "unit": "ratio",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Extra demand for structured output."
+    }
+  },
+  "metrics": {
+    "warmup_turns": {
+      "value": 2,
+      "unit": "turns",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "First turns excluded from the vigilance slope (interface familiarization)."
+    },
+    "entropy_window_turns": {
+      "value": 4,
+      "unit": "turns",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Window for micro-interaction entropy; the brief allows 3-5."
+    },
+    "dirichlet_alpha": {
+      "value": 0.5,
+      "unit": "pseudocount",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Jeffreys prior per event type for smoothed entropy."
+    },
+    "ecr_prior": {
+      "value": {
+        "alpha": 1.0,
+        "beta": 1.0
+      },
+      "unit": "Beta parameters",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Weakly informative (uniform) prior for the catch-rate posterior."
+    },
+    "severity_weights": {
+      "value": {
+        "low": 0.5,
+        "medium": 1.0,
+        "critical": 2.0
+      },
+      "unit": "weight",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Weight of each seeded error in the catch-rate posterior."
+    },
+    "edit_ratio_tokenization": {
+      "value": "word",
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "difflib.SequenceMatcher over whitespace-split words."
+    },
+    "micro_event_types": {
+      "value": [
+        "scroll",
+        "hover_citation",
+        "copy",
+        "edit",
+        "undo",
+        "regenerate"
+      ],
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Verification-phase event types used for entropy (prompt_submit, stream_end, accept and reject occur once per turn and carry no mix information)."
+    },
+    "slope_scale": {
+      "value": "log",
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Vigilance slope fitted on log(L_norm): fatigue and noise are multiplicative, so the slope reads as a per-turn proportional change and residuals are closer to constant variance."
+    },
+    "slope_method": {
+      "value": "block_permutation",
+      "unit": "",
+      "source": "calibrated on synthetic data (PREREGISTRATION_v1.4 Section 3.1, calibration seeds 101-105)",
+      "date": "2026-12-25",
+      "note": "v1.4 R1. Calibrated false-positive rate at p < 0.05 on 361 calibrated sessions: block permutation 4.2%, Prais-Winsten 6.4%, OLS 6.9%, Newey-West HAC 10.0%; block permutation was the only method within 6% and was chosen. On the pooled held-out set it gave 8.0% [5.1-12.3], so the target was not met there (criterion 8). ols reproduces v1.2."
+    },
+    "entropy_test": {
+      "value": "turn_permutation",
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "v1.4 R2: turn_permutation (v1.4) or chi_square (v1.2)."
+    },
+    "unresolved_errors": {
+      "value": "exclude",
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "v1.4 R3: exclude errors on regenerate-and-reject turns from caught/missed counts (v1.4), or count them (v1.2)."
+    },
+    "n_permutations": {
+      "value": 999,
+      "unit": "permutations",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Permutations for the block-permutation slope test and the entropy test (v1.4)."
+    },
+    "block_length": {
+      "value": 3,
+      "unit": "turns",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Block length for the block-permutation slope test (v1.4)."
+    }
+  },
+  "detection": {
+    "cohort_trim_z": {
+      "value": 2.5,
+      "unit": "robust z",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Second pass drops turns beyond this before fixing the cohort reference."
+    },
+    "ewma_lambda": {
+      "value": 0.3,
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "EWMA smoothing weight."
+    },
+    "ewma_L": {
+      "value": 3.0,
+      "unit": "sigma",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "EWMA control-limit width."
+    },
+    "fdr_method": {
+      "value": "BH",
+      "unit": "",
+      "source": "Benjamini & Hochberg (1995), doi:10.1111/j.2517-6161.1995.tb02031.x",
+      "date": "2026-12-25",
+      "note": "BY (Benjamini & Yekutieli, 2001, doi:10.1214/aos/1013699998) is the option for arbitrary dependence."
+    },
+    "fdr_q": {
+      "value": 0.1,
+      "unit": "FDR",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Target false discovery rate within each session's family of tests."
+    },
+    "thrashing_min_run": {
+      "value": 3,
+      "unit": "turns",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Minimum consecutive turns for PROMPT_THRASHING_LOOP."
+    },
+    "thrashing_edit_ratio": {
+      "value": 0.75,
+      "unit": "1 - similarity",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Edit ratio above which a turn counts as a rewrite."
+    },
+    "drift_method": {
+      "value": "ewma",
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Within-session drift chart: 'ewma' or 'cusum'."
+    },
+    "ewma_baseline_turns": {
+      "value": 4,
+      "unit": "turns",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Post-warm-up turns that set the in-control level of each session's chart."
+    },
+    "cusum_k": {
+      "value": 0.5,
+      "unit": "sigma",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "CUSUM reference value (allowance), in robust-sigma units."
+    },
+    "cusum_h": {
+      "value": 4.0,
+      "unit": "sigma",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "CUSUM decision interval."
+    },
+    "under_reliance_edit_ratio": {
+      "value": 0.25,
+      "unit": "1 - similarity",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Edit ratio above which a turn without seeded errors counts as a rewrite of a correct output."
+    },
+    "min_reference_rate": {
+      "value": 0.02,
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Floor for cohort reference rates in binomial tests, so a zero median does not make any single event significant."
+    },
+    "support_alpha": {
+      "value": 0.1,
+      "unit": "p",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Nominal level for supporting (not primary) evidence in convergent rules."
+    },
+    "plausible_floor_lnorm": {
+      "value": 0.79,
+      "unit": "L_norm",
+      "source": "Brysbaert (2019), doi:10.1016/j.jml.2019.104047",
+      "date": "2026-12-25",
+      "note": "238/300: on the unweighted basis (v1.4), verifying faster than this is faster than reading the output once at 300 wpm, the top of the typical adult range. Correction after the v0.5.0 audit (F2): in v1.2 it was applied to weighted L_norm, where it meant about 167 wpm on proposals and 138 wpm on corrections. Fixed, never tuned."
+    },
+    "rubber_stamp_z": {
+      "value": 1.25,
+      "unit": "robust z",
+      "source": "calibrated on synthetic data (PREREGISTRATION_v1.4 Section 3.2, calibration seeds 101-105)",
+      "date": "2026-12-25",
+      "note": "v1.4: delivered automation-bias detection was 20.5% for every value from 0.5 to 1.25 and lower above, because the unweighted plausibility floor (R4) decides which turns count as fast; ties go to the larger value, so 1.25. v1.2 used 1.0 with the weighted floor. Calibrated against the simulator's own assumptions."
+    },
+    "ab_fast_catch_max": {
+      "value": 0.5,
+      "unit": "posterior mean",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "AUTOMATION_BIAS_RISK needs the catch-rate posterior mean on the session's fast turns below this: fast and missing, not fast and catching."
+    },
+    "plausible_floor_basis": {
+      "value": "unweighted_read",
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "v1.4 R4: apply plausible_floor_lnorm to verification time over one unweighted read of the output (unweighted_read, v1.4) or to weighted L_norm (weighted_lnorm, v1.2)."
+    }
+  },
+  "simulator": {
+    "truth_reading_rate_wps": {
+      "value": 3.97,
+      "unit": "words/s",
+      "source": "Brysbaert (2019), doi:10.1016/j.jml.2019.104047",
+      "date": "2026-12-25",
+      "note": "Ground truth for generation. Kept separate from latency.reading_rate_wps so a sensitivity analysis can perturb the analysis side only."
+    },
+    "lnorm_noise_sigma": {
+      "value": 0.25,
+      "unit": "log-sd",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Marginal log-SD of the AR(1) noise on true normalized latency."
+    },
+    "warmup_extra": {
+      "value": 0.3,
+      "unit": "ratio",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Extra latency on the first warm-up turns (familiarization), so excluding them matters."
+    },
+    "interaction_mix": {
+      "value": {
+        "approval": 0.25,
+        "exploration": 0.25,
+        "proposal": 0.3,
+        "correction": 0.2
+      },
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": ""
+    },
+    "structure_mix": {
+      "value": {
+        "none": 0.55,
+        "code": 0.15,
+        "table": 0.15,
+        "citations": 0.15
+      },
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": ""
+    },
+    "output_tokens_lognormal": {
+      "value": {
+        "mu": 5.3,
+        "sigma": 0.45,
+        "min": 20,
+        "max": 900
+      },
+      "unit": "tokens",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Median about 200 tokens."
+    },
+    "stream_tokens_per_sec": {
+      "value": 40.0,
+      "unit": "tokens/s",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": ""
+    },
+    "think_gap_sec_lognormal": {
+      "value": {
+        "mu": 1.6,
+        "sigma": 0.5
+      },
+      "unit": "s",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Gap between the end of one turn and the next prompt."
+    },
+    "seeded_error_prob": {
+      "value": {
+        "approval": 0.1,
+        "exploration": 0.15,
+        "proposal": 0.35,
+        "correction": 0.35
+      },
+      "unit": "probability per turn",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": ""
+    },
+    "severity_mix": {
+      "value": {
+        "low": 0.35,
+        "medium": 0.45,
+        "critical": 0.2
+      },
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": ""
+    },
+    "base_catch_prob": {
+      "value": 0.9,
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Calibrated users. Caught errors are rejected with prob catch_by_reject, else edited."
+    },
+    "catch_by_reject": {
+      "value": 0.3,
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": ""
+    },
+    "micro_event_mix": {
+      "value": {
+        "scroll": 0.55,
+        "hover_citation": 0.1,
+        "copy": 0.2,
+        "undo": 0.05,
+        "regenerate": 0.1
+      },
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Calibrated verification-phase events (edits, accept and reject are generated separately). Overload mixes toward uniform."
+    },
+    "fatigue_effect_range": {
+      "value": {
+        "low": 0.03,
+        "high": 0.08
+      },
+      "unit": "per turn",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Per-turn log-decrement of verification latency after onset: multiplier = exp(-effect * (turn - onset)). Independent of N."
+    },
+    "fatigue_catch_coupling": {
+      "value": 1.0,
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Catch probability after onset = base * multiplier^coupling."
+    },
+    "bias_effect_range": {
+      "value": {
+        "low": 0.5,
+        "high": 0.8
+      },
+      "unit": "0-1",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Strength of trust miscalibration (automation bias or under-reliance)."
+    },
+    "thrash_prob": {
+      "value": {
+        "start_max": 0.6,
+        "stay": 0.7
+      },
+      "unit": "probability",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Overload only: start prob = start_max * (1 - fatigue multiplier); continue a run with prob 'stay'."
+    },
+    "reference_sec_per_output_word": {
+      "value": 2.4,
+      "unit": "s/word",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Counterfactual time to produce the same output without AI (about 25 words per minute of composition). For Net Time Saved only; must be measured in a real deployment."
+    },
+    "user_reading_rate_wpm": {
+      "value": {
+        "mean": 238,
+        "sd": 31,
+        "min": 150,
+        "max": 350
+      },
+      "unit": "wpm",
+      "source": "Brysbaert (2019), doi:10.1016/j.jml.2019.104047 (mean and range); SD derived",
+      "date": "2026-12-25",
+      "note": "Per-user reading rate. Mean from Brysbaert (2019); SD chosen so that +/-2 SD spans the reported 175-300 wpm typical range (derived, not reported), truncated to 150-350."
+    },
+    "user_baseline_log_sd": {
+      "value": 0.15,
+      "unit": "log-sd",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Per-user multiplicative baseline on latency."
+    },
+    "ar1_phi": {
+      "value": 0.3,
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "AR(1) coefficient of log-latency noise; marginal log-SD stays lnorm_noise_sigma."
+    },
+    "distraction": {
+      "value": {
+        "prob": 0.05,
+        "low": 2.0,
+        "high": 5.0
+      },
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Per-turn probability of a distraction pause that multiplies verification time by U(low, high)."
+    },
+    "decoys": {
+      "value": {
+        "learner_rate": [
+          0.02,
+          0.04
+        ],
+        "fast_expert_speed": [
+          0.45,
+          0.6
+        ],
+        "fast_expert_catch": 0.95,
+        "style_editor_turn_share": [
+          0.4,
+          0.6
+        ],
+        "style_editor_edit_ratio": [
+          0.15,
+          0.35
+        ],
+        "explorer_turn_share": [
+          0.3,
+          0.5
+        ],
+        "explorer_reject_prob": 0.15
+      },
+      "unit": "",
+      "source": "assumption",
+      "date": "2026-12-25",
+      "note": "Decoy archetypes (brief v1.2, Section 4.2). Learner: per-turn latency drop after warm-up. Fast expert: latency multiplier and catch probability. Style editor: share of edited turns and edit ratio. Explorer: share of turns with 1-3 regenerations, then usually accept."
+    }
+  }
+}

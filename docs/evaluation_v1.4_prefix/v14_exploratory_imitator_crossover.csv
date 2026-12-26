@@ -1,0 +1,5 @@
+alert,imitator,crossover_share,ci_lo,ci_hi,share_of_draws_never
+AUTOMATION_BIAS_RISK,fast_expert,,0.5323,0.9877,0.6333
+OVERLOAD_FATIGUE,learner,0.5650,0.2973,0.9200,0.0433
+PROMPT_THRASHING_LOOP,explorer,,0.5262,0.9914,0.7667
+UNDER_RELIANCE_FRICTION,style_editor,0.0450,0.0050,0.1150,0.0000

@@ -1,0 +1,7 @@
+seed,test,k,n,rate,ci_lo,ci_hi
+401,vigilance_decline,4,72,0.0556,0.0218,0.1343
+401,entropy_rise,5,72,0.0694,0.0300,0.1525
+402,vigilance_decline,11,78,0.1410,0.0806,0.2351
+402,entropy_rise,1,78,0.0128,0.0023,0.0691
+403,vigilance_decline,3,75,0.0400,0.0137,0.1111
+403,entropy_rise,3,75,0.0400,0.0137,0.1111
